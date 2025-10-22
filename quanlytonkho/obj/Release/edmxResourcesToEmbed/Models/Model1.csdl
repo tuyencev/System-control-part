@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ChongNhamLinhKienModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="HISTORY_IN_OUT">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Guid" Nullable="false" />
+    <Property Name="USER_ACTION" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UPD_TIME" Type="DateTime" Precision="3" />
+    <Property Name="TYPE" Type="Int32" />
+    <Property Name="CHECK_RESULT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ID_ONBOX" Type="Guid" />
+    <Property Name="ID_ONSUBBOX" Type="Guid" />
+    <Property Name="DESCRIBE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="ISSUE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="LICH_SU_KHO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LOAI_CAP_NHAT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PART_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SO_LUONG" Type="Int32" />
+    <Property Name="NGAY" Type="DateTime" Precision="0" />
+    <Property Name="GIO" Type="Time" Precision="7" />
+    <Property Name="NGUOI_DUNG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="GHI_CHU" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="MARKET_CHANGE">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Guid" Nullable="false" />
+    <Property Name="USER_ACTION" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TYPE" Type="Int32" />
+    <Property Name="UPD_TIME" Type="DateTime" Precision="3" />
+    <Property Name="CHECK_RESULT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DESCRIBE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="PROCESS" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PART_ID" Type="Guid" />
+    <Property Name="ISSUE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="TON_KHO">
+    <Key>
+      <PropertyRef Name="PART_NO" />
+    </Key>
+    <Property Name="PART_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TON_KHO1" Type="Int32" />
+    <Property Name="TIME_UPDATE" Type="DateTime" Precision="3" />
+    <Property Name="TON_TOI_THIEU" Type="Int32" />
+  </EntityType>
+  <EntityType Name="USER_INFO">
+    <Key>
+      <PropertyRef Name="USERNAME" />
+    </Key>
+    <Property Name="USERNAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="PARTWORD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DEPARTMENT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PHONE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="USER_TYPE" Type="Int32" />
+    <Property Name="DESCRIBE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityContainer Name="ChongNhamLinhKienEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="HISTORY_IN_OUT" EntityType="Self.HISTORY_IN_OUT" />
+    <EntitySet Name="LICH_SU_KHO" EntityType="Self.LICH_SU_KHO" />
+    <EntitySet Name="MARKET_CHANGE" EntityType="Self.MARKET_CHANGE" />
+    <EntitySet Name="TON_KHO" EntityType="Self.TON_KHO" />
+    <EntitySet Name="USER_INFO" EntityType="Self.USER_INFO" />
+    <EntitySet Name="PART_INFOMATION" EntityType="ChongNhamLinhKienModel.PART_INFOMATION" />
+    <EntitySet Name="LOG_TON_KHO" EntityType="ChongNhamLinhKienModel.LOG_TON_KHO" />
+  </EntityContainer>
+  <EntityType Name="PART_INFOMATION">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Guid" Nullable="false" />
+    <Property Name="PART_NO" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PART_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MODEL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MARKET" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="USAGE" Type="Int32" />
+    <Property Name="LOCATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PROCESS" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="UPD_TIME" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="LOG_TON_KHO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ActionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PART_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TON_KHO" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="TON_TOI_THIEU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DATE_TIME" Type="DateTime" Precision="3" />
+  </EntityType>
+</Schema>

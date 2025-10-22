@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ChongNhamLinhKienModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="HISTORY_IN_OUT">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+    <Property Name="USER_ACTION" Type="nvarchar" MaxLength="50" />
+    <Property Name="UPD_TIME" Type="datetime" />
+    <Property Name="TYPE" Type="int" />
+    <Property Name="CHECK_RESULT" Type="varchar" MaxLength="50" />
+    <Property Name="ID_ONBOX" Type="uniqueidentifier" />
+    <Property Name="ID_ONSUBBOX" Type="uniqueidentifier" />
+    <Property Name="DESCRIBE" Type="nvarchar" MaxLength="200" />
+    <Property Name="ISSUE" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="LICH_SU_KHO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LOAI_CAP_NHAT" Type="nvarchar" MaxLength="50" />
+    <Property Name="PART_NO" Type="nvarchar" MaxLength="50" />
+    <Property Name="SO_LUONG" Type="int" />
+    <Property Name="NGAY" Type="date" />
+    <Property Name="GIO" Type="time" Precision="7" />
+    <Property Name="NGUOI_DUNG" Type="nvarchar" MaxLength="50" />
+    <Property Name="GHI_CHU" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'ChongNhamLinhKien.dbo.LOG_TON_KHO' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="LOG_TON_KHO">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ActionType" Type="nvarchar" MaxLength="50" />
+    <Property Name="PART_NO" Type="varchar" MaxLength="50" />
+    <Property Name="TON_KHO" Type="nvarchar" MaxLength="200" />
+    <Property Name="TON_TOI_THIEU" Type="nvarchar" MaxLength="50" />
+    <Property Name="DATE_TIME" Type="datetime" />
+  </EntityType>
+  <EntityType Name="MARKET_CHANGE">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+    <Property Name="USER_ACTION" Type="nvarchar" MaxLength="50" />
+    <Property Name="TYPE" Type="int" />
+    <Property Name="UPD_TIME" Type="datetime" />
+    <Property Name="CHECK_RESULT" Type="varchar" MaxLength="10" />
+    <Property Name="DESCRIBE" Type="nvarchar" MaxLength="200" />
+    <Property Name="PROCESS" Type="nvarchar" MaxLength="50" />
+    <Property Name="PART_ID" Type="uniqueidentifier" />
+    <Property Name="ISSUE" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="PART_INFOMATION">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+    <Property Name="PART_NO" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="PART_NAME" Type="nvarchar" MaxLength="100" />
+    <Property Name="MODEL" Type="varchar" MaxLength="50" />
+    <Property Name="MARKET" Type="varchar" MaxLength="200" />
+    <Property Name="USAGE" Type="int" />
+    <Property Name="LOCATION" Type="varchar" MaxLength="50" />
+    <Property Name="PROCESS" Type="nvarchar" MaxLength="500" />
+    <Property Name="UPD_TIME" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TON_KHO">
+    <Key>
+      <PropertyRef Name="PART_NO" />
+    </Key>
+    <Property Name="PART_NO" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="TON_KHO" Type="int" />
+    <Property Name="TON_TOI_THIEU" Type="int" />
+    <Property Name="TIME_UPDATE" Type="datetime" />
+  </EntityType>
+  <EntityType Name="USER_INFO">
+    <Key>
+      <PropertyRef Name="USERNAME" />
+    </Key>
+    <Property Name="USERNAME" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="PARTWORD" Type="varchar" MaxLength="50" />
+    <Property Name="DEPARTMENT" Type="nvarchar" MaxLength="50" />
+    <Property Name="PHONE" Type="varchar" MaxLength="50" />
+    <Property Name="USER_TYPE" Type="int" />
+    <Property Name="DESCRIBE" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <EntityContainer Name="ChongNhamLinhKienModelStoreContainer">
+    <EntitySet Name="HISTORY_IN_OUT" EntityType="Self.HISTORY_IN_OUT" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LICH_SU_KHO" EntityType="Self.LICH_SU_KHO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MARKET_CHANGE" EntityType="Self.MARKET_CHANGE" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PART_INFOMATION" EntityType="Self.PART_INFOMATION" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TON_KHO" EntityType="Self.TON_KHO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="USER_INFO" EntityType="Self.USER_INFO" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LOG_TON_KHO" EntityType="Self.LOG_TON_KHO" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [LOG_TON_KHO].[ID] AS [ID], 
+    [LOG_TON_KHO].[ActionType] AS [ActionType], 
+    [LOG_TON_KHO].[PART_NO] AS [PART_NO], 
+    [LOG_TON_KHO].[TON_KHO] AS [TON_KHO], 
+    [LOG_TON_KHO].[TON_TOI_THIEU] AS [TON_TOI_THIEU], 
+    [LOG_TON_KHO].[DATE_TIME] AS [DATE_TIME]
+    FROM [dbo].[LOG_TON_KHO] AS [LOG_TON_KHO]</DefiningQuery>
+    </EntitySet>
+  </EntityContainer>
+</Schema>

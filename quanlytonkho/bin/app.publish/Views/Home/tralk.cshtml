@@ -1,0 +1,100 @@
+﻿
+@{
+    ViewBag.Title = "tralk";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .table-borderless tbody + tbody, .table-borderless td, .table-borderless th, .table-borderless thead th {
+        border: 0;
+        vertical-align: middle;
+        font-size: smaller;
+    }
+
+    .table-borderless tbody + tbody, .table-borderless td, .table-borderless th, .table-borderless thead th {
+        border: 0;
+        padding: 5px;
+    }
+
+    .card-title {
+        float: none;
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin: 0;
+        text-align: center;
+    }
+
+    .form-control:disabled, .form-control[readonly] {
+        background-color: white;
+        opacity: 1;
+        text-align: center;
+    }
+
+    .card-body {
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        min-height: 1px;
+        padding: 0.25rem;
+    }
+</style>
+<div class="col-12">
+    <div class="card bg-gradient-warning">
+        <div class="card-header">
+            <h3 class="card-title" id="txtTitle" style="font-weight:bold ;color:white">Nhập người thực hiện</h3>
+        </div>
+        <div class="card-body">
+            <input style="background:white; color:black" id="input" class="form-control form-control-lg" type="text" placeholder="">
+        </div>
+    </div>
+</div>
+<div class="col-12">
+    <div class="card bg-gradient-lightblue">
+        <div class="card-body">
+            <i class="fa fa-user" style="color:forestgreen"> </i>
+            Người thực hiện
+            <input type="text" id="txtNguoithuchien" class="form-control" readonly="readonly">
+        </div>
+    </div>
+</div>
+
+<div class="col-12">
+    <div class="card bg-gradient-blue">
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-6">
+                    <i class="fa fa-dot-circle" style="color:orange"> </i>
+                    Mã Linh Kiện
+                    <input type="text" id="txtMalinhkien" class="form-control" readonly="readonly">
+                </div>
+                <div class="col-6">
+                    <i class="fa fa-dot-circle" style="color:orange"> </i>
+                    Tên Linh kiện
+                    <input type="text" id="txtTenlinhkien" class="form-control" readonly="readonly">
+
+                </div>
+            </div>
+            <i class="fa fa-dot-circle" style="color:orange"> </i>
+            Tồn kho hiện tại
+            <input type="text" id="txtTonkho" class="form-control" readonly="readonly">
+            <div class="row">
+                <div class="col-6">
+
+                    <i class="fa fa-dot-circle" style="color:orange"> </i>
+                    Mã hộp
+                    <input type="text" id="txtmahop" class="form-control" readonly="readonly">
+                </div>
+                <div class="col-6">
+                    <i class="fa fa-dot-circle" style="color:orange"> </i>
+                    Số lượng trả
+                    <input type="text" id="txtSoluongtra" class="form-control" readonly="readonly">
+                </div>
+            </div>
+            <div class="card-footer"> <button type="button" id="btnDoiNguoi" class="btn btn-block btn-success btn-sm">Đổi người thao tác và đổi model</button> </div>
+        </div>
+
+
+    </div>
+</div>
+<script src="~/Scripts/tralinhkien.js"></script>

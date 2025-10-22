@@ -1,0 +1,870 @@
+﻿@model List<quanlytonkho.Models.PART_INFOMATION>
+@{
+    ViewBag.Title = "Caidat";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card card-primary card-tabs">
+            <div class="card-header p-0 pt-1">
+                <ul class="nav nav-tabs" id="custom-tabs-one-tab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="custom-tabs-one-home-tab" data-toggle="pill" href="#custom-tabs-one-home" role="tab" aria-controls="custom-tabs-one-home" aria-selected="true">Thông tin linh kiện</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" id="custom-tabs-one-profile-tab" data-toggle="pill" href="#custom-tabs-one-profile" role="tab" aria-controls="custom-tabs-one-profile" aria-selected="false">User</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="custom-tabs-one-lichsukho-tab" data-toggle="pill" href="#custom-tabs-one-lichsukho" role="tab" aria-controls="custom-tabs-one-lichsukho" aria-selected="false">Lịch sử kho</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="custom-tabs-one-tonkho-tab" data-toggle="pill" href="#custom-tabs-one-tonkho" role="tab" aria-controls="custom-tabs-one-tonkho" aria-selected="false">Tồn kho</a>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="tab-content" id="custom-tabs-one-tabContent">
+                    <div class="tab-pane fade show active" id="custom-tabs-one-home" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
+
+
+                        <div class="card-body table-responsive p-0">
+                            <div class="row">
+                                <div class="col-3">
+                                    <a class="btn btn-info btn-sm" href="javascript:void(0)" onclick="openCreateModal()">
+                                        <i class="fas fa-address-card"></i>
+                                        Nhập dữ liệu
+                                    </a>
+                                </div>
+                                <div class="col-9">
+
+                                    <div class="row">
+                                        <div class="col-9">
+                                            <input type="file" id="excelFile" class="form-control" />
+                                        </div>
+                                        <div class="col-3">
+                                            <button onclick="uploadExcel()" class="btn btn-primary">Nhập bằng file Excel</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <table id="example1" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Part_no</th>
+                                        <th>Part name</th>
+                                        
+                                        <th>Model </th>
+                                        <th>Thị trường</th>
+                                        <th>Công đoạn</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @item.PART_NO
+                                            </td>
+                                            <td>@item.PART_NAME</td>
+                                           
+                                            <td>@item.MODEL</td>
+                                            <td>@item.MARKET</td>
+                                            <td>@item.PROCESS</td>
+                                            <td>
+                                                <a class="btn btn-info btn-sm" href="javascript:void(0)" onclick="openEditModal('@item.ID', '@item.PART_NO', '@item.PART_NAME', '@item.MODEL','@item.MARKET','@item.PROCESS')">
+                                                    <i class="fas fa-edit"></i>
+                                                    Sửa
+                                                </a>
+                                                <a class="btn btn-danger btn-sm" href="javascript:void(0)" onclick="Xoa('@item.ID')">
+                                                    <i class="fa-trash-alt"></i>
+                                                    Xóa
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+
+                        </div>
+
+
+                    </div>
+                    <div class="tab-pane fade" id="custom-tabs-one-profile" role="tabpanel" aria-labelledby="custom-tabs-one-profile-tab">
+
+
+                        <div class="card-body table-responsive p-0">
+                            <a class="btn btn-info btn-sm" href="javascript:void(0)" onclick="Adduser()">
+                                <i class="fas fa-address-card"></i>
+                                Thêm user
+                            </a>
+
+                            <table id="example2" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>User name</th>
+                                        <th>Password</th>
+                                        <th>User type</th>
+                                        <th>Quyền</th>
+                                        <th>action</th>
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.nguoidung)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @item.USERNAME
+                                            </td>
+                                            <td>
+                                                @item.PARTWORD
+                                            </td>
+                                            <td>
+                                                @item.USER_TYPE
+                                            </td>
+                                            <td>@item.DESCRIBE</td>
+                                            <td>
+
+                                                <a class="btn btn-info btn-sm" href="javascript:void(0)" onclick="openEdituser('@item.USERNAME', '@item.PARTWORD', '@item.USER_TYPE', '@item.DESCRIBE')">
+                                                    <i class="fas fa-edit"></i>
+                                                    Sửa
+                                                </a>
+                                                <a class="btn btn-danger btn-sm" href="javascript:void(0)" onclick="Xoa_user('@item.USERNAME')">
+                                                    <i class="fa-trash-alt"></i>
+                                                    Xóa
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+
+
+                    <div class="tab-pane fade" id="custom-tabs-one-lichsukho" role="tabpanel" aria-labelledby="custom-tabs-one-lichsukho-tab">
+
+
+
+                        <div class="card-body table-responsive p-0">
+
+                            <table id="example3" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>N.X</th>
+                                        <th>Partno</th>
+                                        <th>Số lượng</th>
+                                        <th>Ngày</th>
+                                        <th>Giờ</th>
+                                        <th>user</th>
+                                        <th>Ghi chú</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.lichsukho)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @item.LOAI_CAP_NHAT
+                                            </td>
+                                            <td>
+                                                @item.PART_NO
+                                            </td>
+                                            <td>
+                                                @item.SO_LUONG
+                                            </td>
+                                            <td>
+                                                @item.NGAY
+                                            </td>
+                                            <td>@item.GIO</td>
+                                            <td>@item.NGUOI_DUNG</td>
+                                            <td>@item.GHI_CHU</td>
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+
+
+                    <div class="tab-pane fade" id="custom-tabs-one-tonkho" role="tabpanel" aria-labelledby="custom-tabs-one-tonkho-tab">
+
+                        <div class="input-group mb-12">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-danger" id="btnSearch">Tìm kiếm</button>
+                            </div>
+                            <input type="text" class="form-control" id="inputModel" placeholder="Nhập model">
+                        </div>
+
+                        <div class="card-body">
+                            <div class="tab-content p-0">
+                                <!-- Morris chart - Sales -->
+                                <canvas id="tonkhoChart" width="800" height="265"></canvas>
+                            </div>
+                        </div><!-- /.card-body -->
+
+                        <div class="card-body table-responsive p-0">
+
+                            <div class="row">
+                                <div class="col-3">
+                                    <a class="btn btn-info btn-sm" href="javascript:void(0)" onclick="openCreateModal_TONKHO()">
+                                        <i class="fas fa-address-card"></i>
+                                        Nhập dữ liệu
+                                    </a>
+                                </div>
+                                <div class="col-9">
+
+                                    <div class="row">
+                                        <div class="col-9">
+                                            <input type="file" id="excelFile_tonkho" class="form-control" />
+                                        </div>
+                                        <div class="col-3">
+                                            <button onclick="uploadExcel_tonkho()" class="btn btn-primary">Nhập bằng file Excel</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <table id="example4" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+
+                                        <th>Partno</th>
+                                        <th>Tồn Kho</th>
+                                        <th>Tồn Tối thiểu</th>
+                                        <th>Giờ update</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach (var item in ViewBag.tonkho)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @item.PART_NO
+                                            </td>
+                                            <td>
+                                                @item.TON_KHO1
+                                            </td>
+                                            <td>
+                                                @item.TON_TOI_THIEU
+                                            </td>
+                                            <td>
+                                                @item.TIME_UPDATE
+                                            </td>
+
+                                            <td>
+
+                                                <a class="btn btn-info btn-sm" href="javascript:void(0)" onclick="openEditModal_TONKHO('@item.PART_NO', '@item.TON_KHO1', '@item.TON_TOI_THIEU')">
+                                                    <i class="fas fa-edit"></i>
+                                                    Sửa
+                                                </a>
+                                                <a class="btn btn-danger btn-sm" href="javascript:void(0)" onclick="Xoa_tonkho('@item.PART_NO')">
+                                                    <i class="fa-trash-alt"></i>
+                                                    Xóa
+                                                </a>
+                                            </td>
+
+                                        </tr>
+                                                }
+                                    </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- /.card -->
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="returnModalLabel">Dữ liệu Part</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="QASLForm">
+                    <input type="hidden" id="returnId" name="id" />
+                    <div class="row">
+
+                        <div class="col-4 col-sm-4">
+                            <div class="form-group">
+                                <label>Part no</label>
+                                <input style="background:white; color:red" type="text" class="form-control" id="partno" name="partno" />
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-4">
+                            <div class="form-group">
+                                <label>Part name</label>
+                                <input type="text" class="form-control" id="partname" name="partname" />
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-4">
+                            <div class="form-group">
+                                <label>
+                                    Công đoạn
+                                </label>
+                                <input type="text" class="form-control" id="congdoan" name="congdoan" />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-3 col-sm-3">
+
+                            <div class="form-group">
+                                <label>Model</label>
+                                <input type="text" class="form-control" id="model" name="model" />
+                            </div>
+                        </div>
+                      
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-sm-12">
+                            <div class="form-group">
+                                <label>Thị trường</label>
+                                <input type="text" class="form-control" id="thitruong" name="thitruong" />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-primary" id="save">Lưu</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!-- modal user-->
+<div class="modal fade" id="usermodal" tabindex="-1" role="dialog" aria-labelledby="returnModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="returnModalLabel">Dữ liệu user</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="user_form">
+
+                    <div class="row">
+
+                        <div class="col-4 col-sm-3">
+                            <div class="form-group">
+                                <label>User name</label>
+                                <input style="background:white; color:red" type="text" class="form-control" id="username" name="username" />
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-3">
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="text" class="form-control" id="password" name="password" />
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-3">
+                            <div class="form-group">
+                                <label>
+                                    User type
+                                </label>
+                                <input type="number" class="form-control" id="usertype" name="usertype" />
+                            </div>
+                        </div>
+                        <div class="col-3 col-sm-3">
+
+                            <div class="form-group">
+                                <label>Ghi chú</label>
+                                <input type="text" class="form-control" id="ghichu" name="ghichu" />
+                            </div>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-primary" id="save_user">Lưu</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!--  MODAL TON KHO-->
+
+<div class="modal fade" id="Modal_tonkho" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">Dữ liệu tồn kho</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="TONKHOForm">
+             
+                    <div class="row">
+
+                        <div class="col-4 col-sm-4">
+                            <div class="form-group">
+                                <label>Part no</label>
+                                <input style="background:white; color:red" type="text" class="form-control" id="partno_ton" name="partno_ton" />
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-4">
+                            <div class="form-group">
+                                <label>TỒN KHO</label>
+                                <input type="text" class="form-control" id="tonkho" name="tonkho" />
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-4">
+                            <div class="form-group">
+                                <label>
+                                   TỒN TỐI THIỂU
+                                </label>
+                                <input type="text" class="form-control" id="tontoithieu" name="tontoithieu" />
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-primary" id="save_tonkho">Lưu</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="~/plugins/chart.js/Chart.min.js"></script>
+<script src="~/plugins/bootstrap/js/bootstrap.bundle.js"></script>
+<script>
+
+
+    function openCreateModal() {
+        // Reset form
+        $('#QASLForm')[0].reset();
+        $('#returnId').val('');
+        $('#partno').attr("readonly", false);
+        $('#returnModalLabel').text('Nhập dữ liệu mới');
+        $('#returnModal').modal('show');
+    }
+
+    function openEditModal(id, partno, partname, model, thitruong, congdoan) {
+        // Điền dữ liệu vào form
+        $('#partno').attr("readonly", true);
+        $('#returnId').val(id);
+        $('#partno').val(partno);
+        $('#partname').val(partname);
+
+        $('#model').val(model);
+        $('#thitruong').val(thitruong);
+        $('#congdoan').val(congdoan);
+
+
+        $('#returnModalLabel').text('Chỉnh sửa dữ liệu');
+        $('#returnModal').modal('show');
+    }
+
+
+
+    function openCreateModal_TONKHO() {
+        // Reset form
+        $('#TONKHOForm')[0].reset();
+        $('#returnId').val('');
+        $('#partno_ton').attr("readonly", false);
+        $('#ModalLabel').text('Nhập dữ liệu tồn kho');
+        $('#Modal_tonkho').modal('show');
+    }
+
+
+    function openEditModal_TONKHO( PARTNO, TONKHO, TONTOITHIEU) {
+        // Điền dữ liệu vào form
+        console.log("chinh sửa" + PARTNO)
+        $('#partno_ton').attr("readonly", true);
+        $('#partno_ton').val(PARTNO);
+        $('#tonkho').val(TONKHO);
+        $('#tontoithieu').val(TONTOITHIEU);
+        $('#ModalLabel').text('Chỉnh sửa dữ liệu');
+        $('#Modal_tonkho').modal('show');
+    }
+    function Xoa_tonkho(PARTNO) {
+        if (confirm("Bạn có chắc chắn muốn xóa mục này?")) {
+            $.ajax({
+                url: '/ADMIN/Delete_tonkho',
+                type: 'POST',
+                data: { partno: PARTNO },
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire("Đã xóa thành công!", "", "success");
+
+                    } else {
+                        Swal.fire("Xóa thất bại: " + response.message, "", "error");
+                    }
+                },
+                error: function () {
+                    Swal.fire("Có lỗi xảy ra khi xóa.", "", "error");
+                }
+            });
+        }
+    }
+
+
+
+    function Xoa(id) {
+        if (confirm("Bạn có chắc chắn muốn xóa mục này?")) {
+            $.ajax({
+                url: '/ADMIN/Delete',
+                type: 'POST',
+                data: { id: id },
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire("Đã xóa thành công!", "", "success");
+
+                    } else {
+                        Swal.fire("Xóa thất bại: " + response.message, "", "error");
+                    }
+                },
+                error: function () {
+                    Swal.fire("Có lỗi xảy ra khi xóa.", "", "error");
+                }
+            });
+        }
+    }
+
+
+    function Adduser() {
+        // Reset form
+        $('#user_form')[0].reset();
+        $('#returnModalLabel').text('Nhập dữ liệu mới');
+        $('#usermodal').modal('show');
+    }
+    function openEdituser(username, pass, type, ghichu) {
+
+        $('#username').val(username);
+        $('#password').val(pass);
+        $('#usertype').val(type);
+        $('#ghichu').val(ghichu);
+        $('#returnModalLabel').text('Chỉnh sửa dữ liệu');
+        $('#usermodal').modal('show');
+    }
+
+    function Xoa_user(id) {
+        console.log("user" + id);
+        if (confirm("Bạn có chắc chắn muốn xóa mục này?")) {
+            $.ajax({
+                url: '/ADMIN/Delete_user',
+                type: 'POST',
+                data: { username: id },
+
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire("Đã xóa thành công!", "", "success");
+
+                    } else {
+                        Swal.fire("Xóa thất bại: " + response.message, "", "error");
+                    }
+                },
+                error: function () {
+                    Swal.fire("Có lỗi xảy ra khi xóa.", "", "error");
+                }
+            });
+        }
+    }
+
+    function gettonkho(model) {
+        if (model == null) {
+            model = "T527";
+
+        }
+        console.log("model" + model);
+
+        $.ajax({
+            url: '/ADMIN/GetTonKhoData',
+            type: 'Post',
+            data: { model: model },
+
+            success: function (data) {
+                console.log(data)
+                const partNos = data.map(item => item.PartNo);
+                const tonKhoValues = data.map(item => item.TonKho);
+                const tonToiThieuValues = data.map(item => item.TonToiThieu);
+
+                var ctx = document.getElementById('tonkhoChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: partNos,
+                        datasets: [
+                            {
+                                label: 'Tồn kho',
+                                data: tonKhoValues,
+                                backgroundColor: 'rgba(54, 162, 235, 0.7)'
+                            },
+                            {
+                                label: 'Tồn tối thiểu',
+                                data: tonToiThieuValues,
+                                type: 'line',
+                                borderColor: 'rgba(255, 99, 132, 1)',
+                                borderWidth: 2,
+                                fill: false,
+                                tension: 0.2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+
+            }
+        });
+    }
+
+    function loadTonKhoToTable() {
+        $.ajax({
+            url: '/ADMIN/laytonkho',
+            type: 'GET',
+            success: function (res) {
+                console.log(res.data);
+                if (res.success) {
+                    let html = '';
+                    res.data.forEach(item => {
+                        const dateObj = parseDotNetDate(item.GioUpdate);
+
+                        html += `
+                        <tr>
+                            <td>${item.PART_NO}</td>
+                            <td>${item.TON_KHO1}</td>
+                            <td>${dateObj}</td>
+                        </tr>`;
+                    });
+                    $('#example4 tbody').html(html);
+                } else {
+                    Swal.fire('Lỗi lấy dữ liệu tồn kho!', "", "error");
+                }
+            },
+            error: function (xhr) {
+                Swal.fire('Lỗi server!', xhr.responseText, "error");
+            }
+        });
+    }
+    function parseDotNetDate(dotNetDateStr) {
+        if (!dotNetDateStr || typeof dotNetDateStr !== 'string') return null;
+
+        const match = dotNetDateStr.match(/\d+/);
+        if (!match) return null;
+
+        const timestamp = parseInt(match[0]);
+        return new Date(timestamp);
+    }
+
+
+
+</script>
+<script>
+    function uploadExcel() {
+        var formData = new FormData();
+        var fileInput = document.getElementById('excelFile');
+        var file = fileInput.files[0];
+
+        if (!file) {
+            alert("Vui lòng chọn file Excel.");
+            return;
+        }
+        if (confirm("Khi upfile mới tất cả dữ liệu sẽ được cập nhật theo file mới nhất này. Bạn có đồng ý không?")) {
+
+            formData.append("excelFile", file);
+
+            $.ajax({
+                url: '/ADMIN/ImportExcel',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (res) {
+                    Swal.fire("Đã nhập thành công!", "", "success");
+                    // Có thể load lại dữ liệu bảng ở đây nếu cần
+                },
+                error: function () {
+                    Swal.fire("Có lỗi khi tải file!", "", "error");
+                }
+            });
+        }
+    }
+</script>
+
+<script>
+    function uploadExcel_tonkho() {
+        var formData = new FormData();
+        var fileInput = document.getElementById('excelFile_tonkho');
+        var file = fileInput.files[0];
+
+
+
+        if (!file) {
+            alert("Vui lòng chọn file Excel.");
+            return;
+        }
+
+        formData.append("excelFile", file);
+
+        $.ajax({
+            url: '/ADMIN/ImportExcel_tonkho',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (res) {
+                Swal.fire("Đã nhập thành công!", "", "success");
+                // Có thể load lại dữ liệu bảng ở đây nếu cần
+            },
+            error: function () {
+                Swal.fire("Có lỗi khi tải file!", "", "error");
+            }
+        });
+    }
+</script>
+<script>
+    $(document).ready(function ()
+    {
+        console.log(typeof $('#returnModal').modal);
+        gettonkho("T527");
+     //   loadTonKhoToTable();
+        $('#save').click(function () {
+            var data = {
+                id: $('#returnId').val(),
+                partno: $('#partno').val(),
+                partname: $('#partname').val(),
+                model: $('#model').val(),
+                thitruong: $('#thitruong').val(),
+                congdoan: $('#congdoan').val(),
+
+            };
+         
+            $.ajax({
+                url: '/ADMIN/Save_detail', 
+                type: 'POST',
+                data: data,
+                success: function (res) {
+                    if (res.success) {
+                        Swal.fire('Lưu thành công!', "", "success");
+                        location.reload();
+                    } else {
+                        Swal.fire('Có lỗi khi lưu!', "", "error");
+                    }
+                }
+            });
+        });
+
+
+        $('#save_user').click(function () {
+            var data = {
+                username: $('#username').val(),
+                password: $('#password').val(),
+                usertype: parseInt($('#usertype').val()),
+                ghichu: $('#ghichu').val(),
+
+
+            };
+            console.log("Data :" + data.username, data.usertpye);
+          
+            $.ajax({
+                url: '/ADMIN/Save_user', 
+                type: 'POST',
+                data: data,
+                success: function (res) {
+                    if (res.success) {
+                        Swal.fire('Lưu thành công!', "", "success");
+                        location.reload();
+                    } else {
+                        Swal.fire('Có lỗi khi lưu!', "", "error");
+                    }
+                }
+            });
+        });
+
+
+
+        $('#save_tonkho').click(function () {
+            var data = {
+                partno: $('#partno_ton').val(),
+                tonkho: parseInt($('#tonkho').val()),
+                tontoithieu: parseInt($('#tontoithieu').val()),
+              
+            };
+
+            $.ajax({
+                url: '/ADMIN/Save_tonkho',
+                type: 'POST',
+                data: data,
+                success: function (res) {
+                    if (res.success) {
+                        Swal.fire('Lưu thành công!', "", "success");
+                      
+                    } else {
+                        Swal.fire('Có lỗi khi lưu!', "", "error");
+                    }
+                }
+            });
+        });
+
+        $('#btnSearch').click(function () {
+            var model = $('#inputModel').val().trim();
+            gettonkho(model);
+        });
+
+    });
+
+</script>

@@ -1,0 +1,130 @@
+﻿
+@{
+    ViewBag.Title = "doithitruong";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .table-borderless tbody + tbody, .table-borderless td, .table-borderless th, .table-borderless thead th {
+        border: 0;
+        vertical-align: middle;
+        font-size: smaller;
+    }
+
+    .table-borderless tbody + tbody, .table-borderless td, .table-borderless th, .table-borderless thead th {
+        border: 0;
+        padding: 5px;
+    }
+
+    .card-title {
+        float: none;
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin: 0;
+        text-align: center;
+    }
+
+    .form-control:disabled, .form-control[readonly] {
+        background-color: white;
+        opacity: 1;
+        text-align: center;
+    }
+
+    .card-body {
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        min-height: 1px;
+        padding: 0.25rem;
+    }
+
+    .products-list .product-info {
+        margin-left: 0;
+    }
+</style>
+<div class="col-12">
+    <div class="card bg-gradient-warning">
+        <div class="card-header">
+            <h3 class="card-title" id="txtTitle" style="font-weight:bold ;color:white">Nhập người thực hiện</h3>
+        </div>
+        <div class="card-body">
+            <input style="background:white; color:black" id="input" class="form-control form-control-lg" type="text" placeholder="">
+        </div>
+    </div>
+</div>
+<div class="col-12">
+    <div class="card bg-gradient-white">
+
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-6">
+                    <i class="fa fa-user" style="color:forestgreen"> </i>
+                    Người thực hiện :
+                </div>
+                <div class="col-6">
+                    <label id="txtNguoithuchien"> ----</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <i class="fa fa-shopping-cart" style="color:forestgreen"> </i>
+                    Model :
+                </div>
+                <div class="col-6">
+                    <label id="txtmodel"> ----</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-5">
+
+                    Từ TT :  <span id="txttutt" class="badge badge-warning">--</span>
+
+                </div>
+                <div class="col-2">
+                    <i class="fa fa-forward" style="color:red"> </i>
+                    <i class="fa fa-forward" style="color:red"> </i>
+
+                </div>
+                <div class="col-5">
+                    Sang TT :  <span id="txtsangtt" class="badge badge-success">----</span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12">
+    <div class="card bg-gradient-blue">
+        <div class="card-body">
+
+
+            <i class="fa fa-dot-circle" style="color:orange"> </i>
+            Công đoạn
+            <input type="text" id="txtcongdoan" class="form-control" readonly="readonly">
+            <div class="row">
+                <div class="col-12">
+                    <i class="fa fa-dot-circle" style="color:orange"> </i>
+                    Linh kiện thu về : <span class="float-right" id="lkthuve">160/200</span>
+                </div>
+                <div class="col-12">
+                    <i class="fa fa-dot-circle" style="color:orange"> </i>
+                    Linh kiện cấp lên : <span class="float-right" id="lkcaplen">100/200</span>
+                </div>
+            </div>
+
+
+        </div>
+
+
+    </div>
+</div>
+
+
+<div id="cardContainer" class="card">
+
+    @Html.Partial("_CardLKPartial")
+</div>
+
+<div class="card-footer"> <button type="button" id="btnDoiNguoi" class="btn btn-block btn-success btn-sm">Đổi người thao tác và đổi model</button> </div>
+<script src="~/Scripts/doithitruong.js"></script>

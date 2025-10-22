@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ChongNhamLinhKienModelStoreContainer" CdmEntityContainer="ChongNhamLinhKienEntities">
+    <EntitySetMapping Name="HISTORY_IN_OUT">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.HISTORY_IN_OUT">
+        <MappingFragment StoreEntitySet="HISTORY_IN_OUT">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="USER_ACTION" ColumnName="USER_ACTION" />
+          <ScalarProperty Name="UPD_TIME" ColumnName="UPD_TIME" />
+          <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+          <ScalarProperty Name="CHECK_RESULT" ColumnName="CHECK_RESULT" />
+          <ScalarProperty Name="ID_ONBOX" ColumnName="ID_ONBOX" />
+          <ScalarProperty Name="ID_ONSUBBOX" ColumnName="ID_ONSUBBOX" />
+          <ScalarProperty Name="DESCRIBE" ColumnName="DESCRIBE" />
+          <ScalarProperty Name="ISSUE" ColumnName="ISSUE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LICH_SU_KHO">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.LICH_SU_KHO">
+        <MappingFragment StoreEntitySet="LICH_SU_KHO">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="LOAI_CAP_NHAT" ColumnName="LOAI_CAP_NHAT" />
+          <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+          <ScalarProperty Name="SO_LUONG" ColumnName="SO_LUONG" />
+          <ScalarProperty Name="NGAY" ColumnName="NGAY" />
+          <ScalarProperty Name="GIO" ColumnName="GIO" />
+          <ScalarProperty Name="NGUOI_DUNG" ColumnName="NGUOI_DUNG" />
+          <ScalarProperty Name="GHI_CHU" ColumnName="GHI_CHU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MARKET_CHANGE">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.MARKET_CHANGE">
+        <MappingFragment StoreEntitySet="MARKET_CHANGE">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="USER_ACTION" ColumnName="USER_ACTION" />
+          <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+          <ScalarProperty Name="UPD_TIME" ColumnName="UPD_TIME" />
+          <ScalarProperty Name="CHECK_RESULT" ColumnName="CHECK_RESULT" />
+          <ScalarProperty Name="DESCRIBE" ColumnName="DESCRIBE" />
+          <ScalarProperty Name="PROCESS" ColumnName="PROCESS" />
+          <ScalarProperty Name="PART_ID" ColumnName="PART_ID" />
+          <ScalarProperty Name="ISSUE" ColumnName="ISSUE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TON_KHO">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.TON_KHO">
+        <MappingFragment StoreEntitySet="TON_KHO">
+          <ScalarProperty Name="TON_TOI_THIEU" ColumnName="TON_TOI_THIEU" />
+          <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+          <ScalarProperty Name="TON_KHO1" ColumnName="TON_KHO" />
+          <ScalarProperty Name="TIME_UPDATE" ColumnName="TIME_UPDATE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="USER_INFO">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.USER_INFO">
+        <MappingFragment StoreEntitySet="USER_INFO">
+          <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+          <ScalarProperty Name="PARTWORD" ColumnName="PARTWORD" />
+          <ScalarProperty Name="DEPARTMENT" ColumnName="DEPARTMENT" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="USER_TYPE" ColumnName="USER_TYPE" />
+          <ScalarProperty Name="DESCRIBE" ColumnName="DESCRIBE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PART_INFOMATION">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.PART_INFOMATION">
+        <MappingFragment StoreEntitySet="PART_INFOMATION">
+          <ScalarProperty Name="UPD_TIME" ColumnName="UPD_TIME" />
+          <ScalarProperty Name="PROCESS" ColumnName="PROCESS" />
+          <ScalarProperty Name="LOCATION" ColumnName="LOCATION" />
+          <ScalarProperty Name="USAGE" ColumnName="USAGE" />
+          <ScalarProperty Name="MARKET" ColumnName="MARKET" />
+          <ScalarProperty Name="MODEL" ColumnName="MODEL" />
+          <ScalarProperty Name="PART_NAME" ColumnName="PART_NAME" />
+          <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOG_TON_KHO">
+      <EntityTypeMapping TypeName="ChongNhamLinhKienModel.LOG_TON_KHO">
+        <MappingFragment StoreEntitySet="LOG_TON_KHO">
+          <ScalarProperty Name="DATE_TIME" ColumnName="DATE_TIME" />
+          <ScalarProperty Name="TON_TOI_THIEU" ColumnName="TON_TOI_THIEU" />
+          <ScalarProperty Name="TON_KHO" ColumnName="TON_KHO" />
+          <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+          <ScalarProperty Name="ActionType" ColumnName="ActionType" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

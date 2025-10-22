@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ChongNhamLinhKienModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="HISTORY_IN_OUT">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="USER_ACTION" Type="nvarchar" MaxLength="50" />
+          <Property Name="UPD_TIME" Type="datetime" />
+          <Property Name="TYPE" Type="int" />
+          <Property Name="CHECK_RESULT" Type="varchar" MaxLength="50" />
+          <Property Name="ID_ONBOX" Type="uniqueidentifier" />
+          <Property Name="ID_ONSUBBOX" Type="uniqueidentifier" />
+          <Property Name="DESCRIBE" Type="nvarchar" MaxLength="200" />
+          <Property Name="ISSUE" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="LICH_SU_KHO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LOAI_CAP_NHAT" Type="nvarchar" MaxLength="50" />
+          <Property Name="PART_NO" Type="nvarchar" MaxLength="50" />
+          <Property Name="SO_LUONG" Type="int" />
+          <Property Name="NGAY" Type="date" />
+          <Property Name="GIO" Type="time" Precision="7" />
+          <Property Name="NGUOI_DUNG" Type="nvarchar" MaxLength="50" />
+          <Property Name="GHI_CHU" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'ChongNhamLinhKien.dbo.LOG_TON_KHO' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="LOG_TON_KHO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ActionType" Type="nvarchar" MaxLength="50" />
+          <Property Name="PART_NO" Type="varchar" MaxLength="50" />
+          <Property Name="TON_KHO" Type="nvarchar" MaxLength="200" />
+          <Property Name="TON_TOI_THIEU" Type="nvarchar" MaxLength="50" />
+          <Property Name="DATE_TIME" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MARKET_CHANGE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="USER_ACTION" Type="nvarchar" MaxLength="50" />
+          <Property Name="TYPE" Type="int" />
+          <Property Name="UPD_TIME" Type="datetime" />
+          <Property Name="CHECK_RESULT" Type="varchar" MaxLength="10" />
+          <Property Name="DESCRIBE" Type="nvarchar" MaxLength="200" />
+          <Property Name="PROCESS" Type="nvarchar" MaxLength="50" />
+          <Property Name="PART_ID" Type="uniqueidentifier" />
+          <Property Name="ISSUE" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="PART_INFOMATION">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="PART_NO" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PART_NAME" Type="nvarchar" MaxLength="100" />
+          <Property Name="MODEL" Type="varchar" MaxLength="50" />
+          <Property Name="MARKET" Type="varchar" MaxLength="200" />
+          <Property Name="USAGE" Type="int" />
+          <Property Name="LOCATION" Type="varchar" MaxLength="50" />
+          <Property Name="PROCESS" Type="nvarchar" MaxLength="500" />
+          <Property Name="UPD_TIME" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TON_KHO">
+          <Key>
+            <PropertyRef Name="PART_NO" />
+          </Key>
+          <Property Name="PART_NO" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TON_KHO" Type="int" />
+          <Property Name="TON_TOI_THIEU" Type="int" />
+          <Property Name="TIME_UPDATE" Type="datetime" />
+        </EntityType>
+        <EntityType Name="USER_INFO">
+          <Key>
+            <PropertyRef Name="USERNAME" />
+          </Key>
+          <Property Name="USERNAME" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PARTWORD" Type="varchar" MaxLength="50" />
+          <Property Name="DEPARTMENT" Type="nvarchar" MaxLength="50" />
+          <Property Name="PHONE" Type="varchar" MaxLength="50" />
+          <Property Name="USER_TYPE" Type="int" />
+          <Property Name="DESCRIBE" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityContainer Name="ChongNhamLinhKienModelStoreContainer">
+          <EntitySet Name="HISTORY_IN_OUT" EntityType="Self.HISTORY_IN_OUT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LICH_SU_KHO" EntityType="Self.LICH_SU_KHO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MARKET_CHANGE" EntityType="Self.MARKET_CHANGE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PART_INFOMATION" EntityType="Self.PART_INFOMATION" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TON_KHO" EntityType="Self.TON_KHO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="USER_INFO" EntityType="Self.USER_INFO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LOG_TON_KHO" EntityType="Self.LOG_TON_KHO" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [LOG_TON_KHO].[ID] AS [ID], 
+    [LOG_TON_KHO].[ActionType] AS [ActionType], 
+    [LOG_TON_KHO].[PART_NO] AS [PART_NO], 
+    [LOG_TON_KHO].[TON_KHO] AS [TON_KHO], 
+    [LOG_TON_KHO].[TON_TOI_THIEU] AS [TON_TOI_THIEU], 
+    [LOG_TON_KHO].[DATE_TIME] AS [DATE_TIME]
+    FROM [dbo].[LOG_TON_KHO] AS [LOG_TON_KHO]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ChongNhamLinhKienModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="HISTORY_IN_OUT">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="USER_ACTION" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UPD_TIME" Type="DateTime" Precision="3" />
+          <Property Name="TYPE" Type="Int32" />
+          <Property Name="CHECK_RESULT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ID_ONBOX" Type="Guid" />
+          <Property Name="ID_ONSUBBOX" Type="Guid" />
+          <Property Name="DESCRIBE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ISSUE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LICH_SU_KHO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LOAI_CAP_NHAT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PART_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SO_LUONG" Type="Int32" />
+          <Property Name="NGAY" Type="DateTime" Precision="0" />
+          <Property Name="GIO" Type="Time" Precision="7" />
+          <Property Name="NGUOI_DUNG" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GHI_CHU" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="MARKET_CHANGE">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="USER_ACTION" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TYPE" Type="Int32" />
+          <Property Name="UPD_TIME" Type="DateTime" Precision="3" />
+          <Property Name="CHECK_RESULT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DESCRIBE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PROCESS" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PART_ID" Type="Guid" />
+          <Property Name="ISSUE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TON_KHO">
+          <Key>
+            <PropertyRef Name="PART_NO" />
+          </Key>
+          <Property Name="PART_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TON_KHO1" Type="Int32" />
+          <Property Name="TIME_UPDATE" Type="DateTime" Precision="3" />
+          <Property Name="TON_TOI_THIEU" Type="Int32" />
+        </EntityType>
+        <EntityType Name="USER_INFO">
+          <Key>
+            <PropertyRef Name="USERNAME" />
+          </Key>
+          <Property Name="USERNAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PARTWORD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DEPARTMENT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PHONE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="USER_TYPE" Type="Int32" />
+          <Property Name="DESCRIBE" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityContainer Name="ChongNhamLinhKienEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="HISTORY_IN_OUT" EntityType="Self.HISTORY_IN_OUT" />
+          <EntitySet Name="LICH_SU_KHO" EntityType="Self.LICH_SU_KHO" />
+          <EntitySet Name="MARKET_CHANGE" EntityType="Self.MARKET_CHANGE" />
+          <EntitySet Name="TON_KHO" EntityType="Self.TON_KHO" />
+          <EntitySet Name="USER_INFO" EntityType="Self.USER_INFO" />
+          <EntitySet Name="PART_INFOMATION" EntityType="ChongNhamLinhKienModel.PART_INFOMATION" />
+          <EntitySet Name="LOG_TON_KHO" EntityType="ChongNhamLinhKienModel.LOG_TON_KHO" />
+        </EntityContainer>
+        <EntityType Name="PART_INFOMATION">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="PART_NO" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PART_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MODEL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MARKET" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="USAGE" Type="Int32" />
+          <Property Name="LOCATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PROCESS" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UPD_TIME" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="LOG_TON_KHO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ActionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PART_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TON_KHO" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TON_TOI_THIEU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DATE_TIME" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ChongNhamLinhKienModelStoreContainer" CdmEntityContainer="ChongNhamLinhKienEntities">
+          <EntitySetMapping Name="HISTORY_IN_OUT">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.HISTORY_IN_OUT">
+              <MappingFragment StoreEntitySet="HISTORY_IN_OUT">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ACTION" ColumnName="USER_ACTION" />
+                <ScalarProperty Name="UPD_TIME" ColumnName="UPD_TIME" />
+                <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+                <ScalarProperty Name="CHECK_RESULT" ColumnName="CHECK_RESULT" />
+                <ScalarProperty Name="ID_ONBOX" ColumnName="ID_ONBOX" />
+                <ScalarProperty Name="ID_ONSUBBOX" ColumnName="ID_ONSUBBOX" />
+                <ScalarProperty Name="DESCRIBE" ColumnName="DESCRIBE" />
+                <ScalarProperty Name="ISSUE" ColumnName="ISSUE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LICH_SU_KHO">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.LICH_SU_KHO">
+              <MappingFragment StoreEntitySet="LICH_SU_KHO">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="LOAI_CAP_NHAT" ColumnName="LOAI_CAP_NHAT" />
+                <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+                <ScalarProperty Name="SO_LUONG" ColumnName="SO_LUONG" />
+                <ScalarProperty Name="NGAY" ColumnName="NGAY" />
+                <ScalarProperty Name="GIO" ColumnName="GIO" />
+                <ScalarProperty Name="NGUOI_DUNG" ColumnName="NGUOI_DUNG" />
+                <ScalarProperty Name="GHI_CHU" ColumnName="GHI_CHU" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MARKET_CHANGE">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.MARKET_CHANGE">
+              <MappingFragment StoreEntitySet="MARKET_CHANGE">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="USER_ACTION" ColumnName="USER_ACTION" />
+                <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+                <ScalarProperty Name="UPD_TIME" ColumnName="UPD_TIME" />
+                <ScalarProperty Name="CHECK_RESULT" ColumnName="CHECK_RESULT" />
+                <ScalarProperty Name="DESCRIBE" ColumnName="DESCRIBE" />
+                <ScalarProperty Name="PROCESS" ColumnName="PROCESS" />
+                <ScalarProperty Name="PART_ID" ColumnName="PART_ID" />
+                <ScalarProperty Name="ISSUE" ColumnName="ISSUE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TON_KHO">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.TON_KHO">
+              <MappingFragment StoreEntitySet="TON_KHO">
+                <ScalarProperty Name="TON_TOI_THIEU" ColumnName="TON_TOI_THIEU" />
+                <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+                <ScalarProperty Name="TON_KHO1" ColumnName="TON_KHO" />
+                <ScalarProperty Name="TIME_UPDATE" ColumnName="TIME_UPDATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="USER_INFO">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.USER_INFO">
+              <MappingFragment StoreEntitySet="USER_INFO">
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="PARTWORD" ColumnName="PARTWORD" />
+                <ScalarProperty Name="DEPARTMENT" ColumnName="DEPARTMENT" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="USER_TYPE" ColumnName="USER_TYPE" />
+                <ScalarProperty Name="DESCRIBE" ColumnName="DESCRIBE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PART_INFOMATION">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.PART_INFOMATION">
+              <MappingFragment StoreEntitySet="PART_INFOMATION">
+                <ScalarProperty Name="UPD_TIME" ColumnName="UPD_TIME" />
+                <ScalarProperty Name="PROCESS" ColumnName="PROCESS" />
+                <ScalarProperty Name="LOCATION" ColumnName="LOCATION" />
+                <ScalarProperty Name="USAGE" ColumnName="USAGE" />
+                <ScalarProperty Name="MARKET" ColumnName="MARKET" />
+                <ScalarProperty Name="MODEL" ColumnName="MODEL" />
+                <ScalarProperty Name="PART_NAME" ColumnName="PART_NAME" />
+                <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LOG_TON_KHO">
+            <EntityTypeMapping TypeName="ChongNhamLinhKienModel.LOG_TON_KHO">
+              <MappingFragment StoreEntitySet="LOG_TON_KHO">
+                <ScalarProperty Name="DATE_TIME" ColumnName="DATE_TIME" />
+                <ScalarProperty Name="TON_TOI_THIEU" ColumnName="TON_TOI_THIEU" />
+                <ScalarProperty Name="TON_KHO" ColumnName="TON_KHO" />
+                <ScalarProperty Name="PART_NO" ColumnName="PART_NO" />
+                <ScalarProperty Name="ActionType" ColumnName="ActionType" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,66 @@
+﻿<div class="card-header">
+
+    <div class="row">
+
+        <div class=" col-5">
+            <span class="badge badge-danger float-none">Thu về</span>
+        </div>
+        <i class="fa fa-forward" style="color:red"> </i>  <i class="fa fa-forward" style="color:red"> </i>
+        <div class=" col-5">
+            <span class="badge badge-primary float-right">Cấp lên</span>
+        </div>
+    </div>
+
+
+</div>
+<!-- /.card-header -->
+<div class="card-body p-0">
+    <div class="row">
+
+        <div class=" col-6">
+
+            <ul class="products-list product-list-in-card pl-2 pr-2">
+                @if (ViewBag.listlkcu != null)
+                {
+
+
+                    foreach (var item in ViewBag.listlkcu)
+                    {
+                        <li class="item">
+                            <div class="product-info">
+                                @item.PART_NO
+                                <span class="badge badge-warning float-right" id="badge_thu_@item.PART_NO.Replace(" ", "")">--</span>
+
+                            </div>
+                        </li>
+                    }
+                }
+
+
+            </ul>
+
+        </div>
+
+        <div class=" col-6">
+            <ul class="products-list product-list-in-card pl-2 pr-2">
+                @if (ViewBag.listlkmoi != null)
+                {
+
+
+                    foreach (var item in ViewBag.listlkmoi)
+                    {
+                        <li class="item">
+                            <div class="product-info">
+                                @item.PART_NO
+                                <span class="badge badge-warning float-right" id="badge_cap_@item.PART_NO.Replace(" ", "")">--</span>
+                            </div>
+                        </li>
+                    }
+                }
+            </ul>
+
+        </div>
+    </div>
+
+</div>
+<!-- /.card-body -->
